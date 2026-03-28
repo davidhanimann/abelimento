@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abelimento - Junger Chor mit Leidenschaft</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Abelimento</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="active" onclick="scrollToSection(event)">Home</a></li>
+                <li><a href="#about" onclick="scrollToSection(event)">Über uns</a></li>
+                <li><a href="#repertoire" onclick="scrollToSection(event)">Repertoire</a></li>
+                <li><a href="#contact" onclick="scrollToSection(event)">Kontakt</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Abelimento</h1>
+            <p class="hero-subtitle">Junger Chor mit zeitloser Musik</p>
+            <p class="hero-description">Wir singen klassische und religiöse Werke mit Leidenschaft und Präzision</p>
+            <button class="cta-button"
+                onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Erfahre mehr</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>Über uns</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Wir sind ein junger, dynamischer Chor, der sich der Schönheit klassischer und religiöser Musik
+                        verschrieben hat. Unser Ensemble vereint Sänger verschiederner Erfahrungsstufen, die gemeinsam
+                        an technischer Perfektion und künstlerischem Ausdruck arbeiten.</p>
+                    <p>Unsere Leidenschaft liegt in zeitlosen Werken, die die Seele berühren. Wir interpretieren
+                        religiöse Musik nicht religiös, sondern als künstlerische Meisterwerke, die universelle Gefühle
+                        und Erfahrungen ausdrücken.</p>
+                    <h3>Unsere Werte</h3>
+                    <ul class="values-list">
+                        <li><strong>Qualität:</strong> Hohe Ansprüche an Intonation und Interpretation</li>
+                        <li><strong>Vielfalt:</strong> Renaissance bis Moderne, klassisch bis zeitgenössisch</li>
+                        <li><strong>Gemeinschaft:</strong> Zusammenarbeit, gegenseitiger Respekt und Freude am
+                            gemeinsamen Singen</li>
+                        <li><strong>Authentizität:</strong> Ehrliche, gefühlvolle Interpretation ohne oberflächliche
+                            Effekte</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="100" cy="80" r="30" fill="#7c6ba8" />
+                            <path d="M 60 120 Q 60 160 100 160 Q 140 160 140 120" fill="#7c6ba8" />
+                            <circle cx="40" cy="70" r="25" fill="#8b7ba8" opacity="0.6" />
+                            <circle cx="160" cy="75" r="25" fill="#8b7ba8" opacity="0.6" />
+                            <text x="100" y="195" text-anchor="middle" font-size="14" fill="#7c6ba8">Ensemble</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Repertoire Section -->
+    <section id="repertoire" class="repertoire">
+        <div class="container">
+            <h2>Unser Repertoire</h2>
+            <p class="section-subtitle">Wir singen meisterhafte Werke verschiedener Epochen</p>
+            <div class="repertoire-grid">
+                <div class="rep-card">
+                    <div class="rep-icon">🎵</div>
+                    <h3>Renaissance & Barock</h3>
+                    <p>Wir interpretieren Werke von Palestrina, Orlando di Lasso und zeitgenössischen Meistern mit
+                        historischer Sensibilität.</p>
+                </div>
+                <div class="rep-card">
+                    <div class="rep-icon">⛪</div>
+                    <h3>Klassik & Romantik</h3>
+                    <p>Von Mozart bis Brahms - religiöse und weltliche Werke, die emotionale Tiefe und technische
+                        Brillanz vereinen.</p>
+                </div>
+                <div class="rep-card">
+                    <div class="rep-icon">🎼</div>
+                    <h3>Moderne & Zeitgenössisch</h3>
+                    <p>Werke des 20. und 21. Jahrhunderts, die traditionelle Formen neu interpretieren und
+                        zeitgenössische Stimmen zeigen.</p>
+                </div>
+            </div>
+            <div class="repertoire-highlight">
+                <h3>Was wir NICHT singen</h3>
+                <p>Wir verzichten bewusst auf Schnipplieder, Partierlieder und Unterhaltungsmusik. Unser Fokus liegt auf
+                    kunstvoller, substanzieller Musik, die den Intellekt und die Gefühle anspricht.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Kontakt & Informationen</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Erfahre mehr über uns</h3>
+                    <div class="info-item">
+                        <strong>🎤 Probentermine:</strong>
+                        <p>Jeden [Tag] von [Zeit] bis [Zeit] in [Ort]</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>📧 E-Mail:</strong>
+                        <p><a href="mailto:kontakt@abelimento.de">kontakt@abelimento.de</a></p>
+                    </div>
+                    <div class="info-item">
+                        <strong>📱 Telefon:</strong>
+                        <p><a href="tel:+4912345678">+49 (0) 123 456 78</a></p>
+                    </div>
+                    <div class="info-item">
+                        <strong>📍 Ort:</strong>
+                        <p>[Stadt/Region]</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Nachricht senden</h3>
+                    <form onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <input type="text" placeholder="Dein Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Deine E-Mail" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Deine Nachricht" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Senden</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Abelimento. Alle Rechte vorbehalten.</p>
+            <p class="footer-note">Eine Website für einen jungen, leidenschaftlichen Chor.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
