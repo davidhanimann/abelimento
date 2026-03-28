@@ -9,6 +9,8 @@
 </head>
 
 <body>
+    <!-- Hidden Audio Element for Jingle -->
+    <audio id="jingle" preload="auto"></audio>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
@@ -25,12 +27,24 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero">
+        <button class="play-jingle-btn" id="playJingleBtn" title="Höre unseren Jingle">🔊</button>
         <div class="hero-content">
             <h1>Abelimento</h1>
             <p class="hero-subtitle">Junger Chor mit zeitloser Musik</p>
             <p class="hero-description">Wir singen klassische und religiöse Werke mit Leidenschaft und Präzision</p>
             <button class="cta-button"
                 onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Erfahre mehr</button>
+        </div>
+
+        <!-- Animated Chorus Decoration -->
+        <div class="choir-animation">
+            <div class="conductor">♪</div>
+            <div class="singers">
+                <div class="singer singer-1">♪</div>
+                <div class="singer singer-2">♪</div>
+                <div class="singer singer-3">♪</div>
+                <div class="singer singer-4">♪</div>
+            </div>
         </div>
     </section>
 
@@ -40,25 +54,26 @@
             <h2>Über uns</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <p>Abelimento ist ein Acapella-Chor aus Zürich. Wir singen anspruchsvolle Musik: ein gemischtes Repertoire aus klassischen und zeitgenössischen Werken in vielen verschiedenen Sprachen. Das Ensemble besteht aus jungen Sängerinnen und Sängern.</p>
-                    <p>Wir führen zwei bis drei Konzerte pro Jahr durch. Dabei wählen wir Orte, die zur Musik passen.</p>
+                    <p>Abelimento ist ein Acapella-Chor aus Zürich. Wir singen anspruchsvolle Musik: ein gemischtes
+                        Repertoire aus klassischen und zeitgenössischen Werken in vielen verschiedenen Sprachen. Das
+                        Ensemble besteht aus jungen Sängerinnen und Sängern.</p>
+                    <p>Wir führen zwei bis drei Konzerte pro Jahr durch. Dabei wählen wir Orte, die zur Musik passen.
+                    </p>
                     <h3>Unser Repertoire</h3>
-                    <ul class="values-list">
-                        <li>Klassische Werke von Renaissance bis Romantik</li>
+                    <ul class="repertoire-list">
+                        <li>Klassische Chorwerke</li>
                         <li>Zeitgenössische Kompositionen</li>
                         <li>Geistliche und weltliche Musik</li>
                         <li>Texte und Sprachen aus aller Welt</li>
                     </ul>
                 </div>
                 <div class="about-image">
-                    <div class="image-placeholder">
-                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="100" cy="80" r="30" fill="#7c6ba8" />
-                            <path d="M 60 120 Q 60 160 100 160 Q 140 160 140 120" fill="#7c6ba8" />
-                            <circle cx="40" cy="70" r="25" fill="#8b7ba8" opacity="0.6" />
-                            <circle cx="160" cy="75" r="25" fill="#8b7ba8" opacity="0.6" />
-                            <text x="100" y="195" text-anchor="middle" font-size="14" fill="#7c6ba8">Ensemble</text>
-                        </svg>
+                    <div class="choir-photo">
+                        <img src="choir-photo.jpg" alt="Abelimento Chor beim Singen" class="choir-img">
+                        <div class="photo-placeholder">
+                            <p>🎵</p>
+                            <p>Chor-Foto</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -72,11 +87,35 @@
             <div class="concerts-content">
                 <h3>Kommende Konzerte</h3>
                 <div class="concert-item">
-                    <p><strong>Datum:</strong> [Datum eintragen]</p>
-                    <p><strong>Ort:</strong> [Konzertort]</p>
-                    <p><strong>Zeit:</strong> [Uhrzeit]</p>
+                    <p><strong>📅 Samstag, 8. November 2026</strong></p>
+                    <p><strong>📍 Zürich</strong></p>
+                    <p><strong>🕐 Zeit:</strong> [Uhrzeit - wird noch bekannt gegeben]</p>
                 </div>
-                <p class="concerts-note">Weitere Informationen und Ticketverkauf: <a href="mailto:kontakt@abelimento.ch">kontakt@abelimento.ch</a></p>
+                <div class="concert-item">
+                    <p><strong>📅 Freitag, 14. November 2026</strong></p>
+                    <p><strong>📍 Zürich</strong></p>
+                    <p><strong>🕐 Zeit:</strong> [Uhrzeit - wird noch bekannt gegeben]</p>
+                </div>
+                <p class="concerts-note">Weitere Informationen und Ticketverkauf: <a
+                        href="mailto:kontakt@abelimento.ch">kontakt@abelimento.ch</a></p>
+
+                <!-- Past Concerts Section -->
+                <div class="past-concerts-section">
+                    <button class="past-concerts-toggle" onclick="togglePastConcerts()">
+                        ▼ Vergangene Konzerte
+                    </button>
+                    <div class="past-concerts-content" id="pastConcertsContent" style="display: none;">
+                        <div class="concert-item">
+                            <p><strong>📅 [Datum]</strong></p>
+                            <p><strong>📍 [Ort, Zürich]</strong></p>
+                        </div>
+                        <div class="concert-item">
+                            <p><strong>📅 [Datum]</strong></p>
+                            <p><strong>📍 [Ort, Zürich]</strong></p>
+                        </div>
+                        <p class="past-note">Weitere vergangene Konzerte werden hier aufgelistet.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -85,52 +124,78 @@
     <section id="samples" class="samples">
         <div class="container">
             <h2>Hörproben</h2>
+            <p class="samples-intro">Lausche unseren schönsten Momenten – Musik, die das Herz berührt</p>
             <div class="samples-content">
-                <p class="samples-info">Bald verfügbar</p>
+                <div class="video-tabs">
+                    <button class="video-tab active" onclick="switchVideo(0)">Video 1</button>
+                    <button class="video-tab" onclick="switchVideo(1)">Video 2</button>
+                    <button class="video-tab" onclick="switchVideo(2)">Video 3</button>
+                    <button class="video-tab" onclick="switchVideo(3)">Video 4</button>
+                    <button class="video-tab" onclick="switchVideo(4)">Video 5</button>
+                    <button class="video-tab" onclick="switchVideo(5)">Video 6</button>
+                    <button class="video-tab" onclick="switchVideo(6)">Video 7</button>
+                    <button class="video-tab" onclick="switchVideo(7)">Video 8</button>
+                </div>
+                <div class="video-wrapper">
+                    <div class="video-background-animation">
+                        <div class="orb orb-1"></div>
+                        <div class="orb orb-2"></div>
+                        <div class="orb orb-3"></div>
+                        <div class="wave wave-1"></div>
+                        <div class="wave wave-2"></div>
+                    </div>
+                    <video controls class="sample-video" id="videoPlayer">
+                        <source src="" type="video/mp4">
+                        Dein Browser unterstützt das Video-Element nicht.
+                    </video>
+                </div>
+                <p class="video-info" id="videoTitle">Hörprobe</p>
             </div>
+        </div>
+        </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-        <div class="container">
-            <h2>Kontakt & Informationen</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Erfahre mehr über uns</h3>
-                    <div class="info-item">
-                        <strong>🎤 Probentermine:</strong>
-                        <p>Jeden [Tag] von [Zeit] bis [Zeit] in [Ort]</p>
-                    </div>
-                    <div class="info-item">
-                        <strong>📧 E-Mail:</strong>
-                        <p><a href="mailto:kontakt@abelimento.de">kontakt@abelimento.de</a></p>
-                    </div>
-                    <div class="info-item">
-                        <strong>📱 Telefon:</strong>
-                        <p><a href="tel:+4912345678">+49 (0) 123 456 78</a></p>
-                    </div>
-                    <div class="info-item">
-                        <strong>📍 Ort:</strong>
-                        <p>[Stadt/Region]</p>
-                    </div>
+    <div class="container">
+        <h2>Kontakt & Informationen</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Erfahre mehr über uns</h3>
+                <div class="info-item">
+                    <strong>🎤 Probentermine:</strong>
+                    <p>Jeden Donnerstag von 19:15 bis 20:45 im Schulhaus Kern, Zürich</p>
                 </div>
-                <div class="contact-form">
-                    <h3>Nachricht senden</h3>
-                    <form onsubmit="handleFormSubmit(event)">
-                        <div class="form-group">
-                            <input type="text" placeholder="Dein Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" placeholder="Deine E-Mail" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea placeholder="Deine Nachricht" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="submit-btn">Senden</button>
-                    </form>
+                <div class="info-item">
+                    <strong>📧 E-Mail:</strong>
+                    <p><a href="mailto:kontakt@abelimento.de">kontakt@abelimento.de</a></p>
+                </div>
+                <div class="info-item">
+                    <strong>📱 Telefon:</strong>
+                    <p><a href="tel:+4912345678">+49 (0) 123 456 78</a></p>
+                </div>
+                <div class="info-item">
+                    <strong>📍 Ort:</strong>
+                    <p>[Stadt/Region]</p>
                 </div>
             </div>
+            <div class="contact-form">
+                <h3>Nachricht senden</h3>
+                <form onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <input type="text" placeholder="Dein Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Deine E-Mail" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Deine Nachricht" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Senden</button>
+                </form>
+            </div>
         </div>
+    </div>
     </section>
 
     <!-- Footer -->

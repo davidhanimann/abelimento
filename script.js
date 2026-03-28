@@ -1,3 +1,113 @@
+// ===== Past Concerts Toggle =====
+function togglePastConcerts() {
+    const content = document.getElementById('pastConcertsContent');
+    const button = document.querySelector('.past-concerts-toggle');
+
+    if (content.style.display === 'none') {
+        content.style.display = 'block';
+        button.classList.add('open');
+    } else {
+        content.style.display = 'none';
+        button.classList.remove('open');
+    }
+}
+
+// ===== Musical Jingle (Choir Warm-up Sound) =====
+function playJingle() {
+    try {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioContext.currentTime;
+
+        // Warm-up sequence: ascending scale (like do-re-mi)
+        const notes = [
+            { freq: 261.63, duration: 0.15 },  // C4
+            { freq: 293.66, duration: 0.15 },  // D4
+            { freq: 329.63, duration: 0.15 },  // E4
+            { freq: 349.23, duration: 0.15 },  // F4
+            { freq: 392.00, duration: 0.15 },  // G4
+            { freq: 440.00, duration: 0.3 }    // A4
+        ];
+
+        // Define choir voices (Soprano, Alto, Tenor, Bass)
+        const choirVoices = [
+            { multiplier: 2.0, volume: 0.15, waveform: 'sine' },      // Soprano (high)
+            { multiplier: 1.5, volume: 0.15, waveform: 'sine' },      // Alto
+            { multiplier: 1.0, volume: 0.15, waveform: 'triangle' },  // Tenor
+            { multiplier: 0.5, volume: 0.15, waveform: 'sine' }       // Bass (low)
+        ];
+
+        // Play each note
+        notes.forEach((note, noteIndex) => {
+            const startTime = now + (noteIndex * 0.18);
+            const endTime = startTime + note.duration;
+
+            // Each voice sings the note
+            choirVoices.forEach((voice, voiceIndex) => {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+
+                // Frequency with slight detune for richness
+                osc.frequency.value = note.freq * voice.multiplier * (1 + (voiceIndex * 0.008));
+                osc.type = voice.waveform;
+
+                // Natural attack and release
+                gain.gain.setValueAtTime(0, startTime);
+                gain.gain.linearRampToValueAtTime(voice.volume, startTime + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.02, endTime);
+
+                osc.start(startTime);
+                osc.stop(endTime);
+            });
+        });
+    } catch (e) {
+        console.log('Audio not available:', e);
+    }
+}
+
+// Setup play button
+document.addEventListener('DOMContentLoaded', () => {
+    const playBtn = document.getElementById('playJingleBtn');
+    if (playBtn) {
+        playBtn.addEventListener('click', playJingle);
+    }
+});
+
+// ===== Video Player =====
+const videos = [
+    'videos/5b947081-1d64-4dd3-8403-ba5b66e10010.mp4',
+    'videos/88a5a2e0-3863-4332-9ef1-9e3df4c219d9.mp4',
+    'videos/VIDEO-2025-06-29-23-27-12 2.mp4',
+    'videos/VIDEO-2025-06-29-23-27-12 3.mp4',
+    'videos/VIDEO-2025-06-29-23-27-12 4.mp4',
+    'videos/VIDEO-2025-06-29-23-27-12 5.mp4',
+    'videos/VIDEO-2025-06-29-23-27-12.mp4',
+    'videos/f3f18176-3c3b-4adc-836e-fa03cf87171f.mp4'
+];
+
+function switchVideo(index) {
+    const videoPlayer = document.getElementById('videoPlayer');
+    const videoTitle = document.getElementById('videoTitle');
+    const tabs = document.querySelectorAll('.video-tab');
+
+    if (videoPlayer && index >= 0 && index < videos.length) {
+        videoPlayer.src = videos[index];
+        videoTitle.textContent = `Hörprobe ${index + 1} of ${videos.length}`;
+
+        // Update active tab
+        tabs.forEach((tab, i) => {
+            tab.classList.toggle('active', i === index);
+        });
+    }
+}
+
+// Load first video on page load
+window.addEventListener('load', () => {
+    switchVideo(0);
+});
+
 // ===== Navigation Active State =====
 function scrollToSection(event) {
     event.preventDefault();
