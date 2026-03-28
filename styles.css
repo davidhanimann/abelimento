@@ -9,13 +9,13 @@
     --primary: #22c55e;
     --primary-dark: #16a34a;
     --primary-light: #86efac;
-    --accent: #d81b60;
-    --text-dark: #2c2c2c;
-    --text-light: #6b6b6b;
-    --bg-light: #f0fdf4;
+    --accent: #db2777;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --bg-light: #ecfdf5;
     --white: #ffffff;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
     --transition: all 0.3s ease;
 }
 
@@ -97,7 +97,7 @@ a:hover {
 /* ===== Hero Section ===== */
 .hero {
     background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-    color: var(--white);
+    color: #1f2937;
     padding: 120px 20px;
     text-align: center;
     position: relative;
@@ -141,6 +141,7 @@ a:hover {
     font-weight: 700;
     letter-spacing: 2px;
     animation: slideUp 0.8s ease;
+    color: #1f2937;
 }
 
 .hero-subtitle {
@@ -155,6 +156,7 @@ a:hover {
     font-size: 1.1rem;
     margin-bottom: 2rem;
     opacity: 0.95;
+    color: #1f2937;
 }
 
 @keyframes slideUp {
@@ -170,21 +172,21 @@ a:hover {
 }
 
 .cta-button {
-    background: var(--accent);
-    color: var(--text-dark);
+    background: rgba(216, 27, 96, 0.85);
+    color: #1f2937;
     border: none;
-    padding: 1rem 2.5rem;
-    font-size: 1.1rem;
+    padding: 0.8rem 1.8rem;
+    font-size: 1rem;
     border-radius: 50px;
     cursor: pointer;
     font-weight: bold;
     transition: var(--transition);
-    box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
 }
 
 .cta-button:hover {
+    background: rgba(216, 27, 96, 0.95);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+    box-shadow: 0 4px 12px rgba(216, 27, 96, 0.3);
 }
 
 /* ===== About Section ===== */
@@ -254,73 +256,73 @@ a:hover {
     height: auto;
 }
 
-/* ===== Repertoire Section ===== */
-.repertoire {
+/* ===== Concerts Section ===== */
+.concerts {
+    padding: 80px 20px;
+    background: var(--bg-light);
+}
+
+.concerts h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--primary);
+}
+
+.concerts-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.concerts-content h3 {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+}
+
+.concert-item {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.concert-item p {
+    margin: 0.5rem 0;
+    color: var(--text-light);
+}
+
+.concerts-note {
+    margin-top: 2rem;
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* ===== Audio Samples Section ===== */
+.samples {
     padding: 80px 20px;
 }
 
-.repertoire h2 {
+.samples h2 {
     text-align: center;
     font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: var(--primary);
-}
-
-.section-subtitle {
-    text-align: center;
-    color: var(--text-light);
     margin-bottom: 3rem;
-    font-size: 1.1rem;
-}
-
-.repertoire-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-    margin-bottom: 4rem;
-}
-
-.rep-card {
-    background: var(--white);
-    padding: 2.5rem;
-    border-radius: 15px;
-    box-shadow: var(--shadow);
-    transition: var(--transition);
-    text-align: center;
-}
-
-.rep-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-lg);
-}
-
-.rep-icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-}
-
-.rep-card h3 {
     color: var(--primary);
-    margin-bottom: 1rem;
 }
 
-.rep-card p {
-    color: var(--text-light);
-    line-height: 1.8;
-}
-
-.repertoire-highlight {
-    background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
-    color: var(--white);
-    padding: 2.5rem;
-    border-radius: 15px;
+.samples-content {
+    max-width: 800px;
+    margin: 0 auto;
     text-align: center;
 }
 
-.repertoire-highlight h3 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    color: var(--accent);
+.samples-info {
+    background: var(--bg-light);
+    padding: 3rem;
+    border-radius: 10px;
+    color: var(--text-light);
+    font-size: 1.1rem;
 }
 
 /* ===== Contact Section ===== */
